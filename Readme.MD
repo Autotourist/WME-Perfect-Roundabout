@@ -1,108 +1,119 @@
-# WME Simple Junction Angle
+# WME Perfect Roundabout
 
 **Language / Язык:** [English](#english) | [Русский](#русский)
 
-[!\[Install from Greasy Fork](https://img.shields.io/badge/Install-Greasy%20Fork-670000?style=for-the-badge&logo=greasyfork&logoColor=white)](https://greasyfork.org/en/scripts/609356-wme-simple-junction-angle)
+---
 
-\---
-
+<a id="english"></a>
 ## 🇬🇧 English
 
-**WME Simple Junction Angle** is a lightweight userscript for **Waze Map Editor (WME)** that visually displays junction angles, turn arrows, and expected Waze routing instructions directly on the map when you select a road segment.
-
-It helps editors quickly check how Waze will announce turns at regular intersections and roundabouts, spot unexpected voice prompts, and verify manual turn instruction overrides.
+**WME Perfect Roundabout** is a userscript for **Waze Map Editor (WME)** that helps you easily fix, reshape, analyze, and fine-tune roundabouts and Junction Boxes (JB). It automatically maintains clean **2-meter node spacing** and supports both English and Russian interfaces (detected automatically from your WME language).
 
 ### Key Features
 
-* **Zero Setup:** Works automatically as soon as you select a single road segment — no extra sidebars or menus to configure.
-* **Regular Junctions:** Displays the inner angle (in degrees), turn arrow, and predicted Waze instruction for every permitted exit from the selected segment.
-* **Roundabout Support:** Automatically detects roundabouts, draws dashed axis lines through the center, calculates exit angles, and shows whether Waze will announce a directional turn (*Right*, *Continue*, *Left*, *U-turn*) or a numbered exit (*1st exit*, *2nd exit*, etc.).
-* **Same-Street Logic:** Accounts for Waze's default straight tolerance (`45.5°`) when continuing onto a segment with the same primary street name.
-* **Instruction Override Detection:** Clearly highlights turns that have a manual instruction override set in WME.
-* **Smart Marker Placement:** Automatically adjusts label distance based on map zoom level and prevents markers from overlapping.
-* **Live Updates:** Immediately refreshes angles and instructions when you edit geometry, change turns, undo/redo, or zoom the map.
-
-### Color Guide
-
-Markers on the map are color-coded so you can read an intersection at a glance:
-
-|Marker Style|Meaning|
-|-|-|
-|⚪ **White** (dark gray border)|Standard turn onto a street with a **different name**|
-|🔵 **Light Blue** (blue border)|Turn onto a segment with the **same primary street name**|
-|🟠 **Orange** (red border)|Turn with a **manual instruction override**|
-|🟣 **Light Purple** (purple border + dashed lines)|**Roundabout** exit and center axis lines|
+* **One-Click Perfect Circle:** Instantly turns crooked or irregular roundabouts into a clean circle using the average radius and even 2m node spacing.
+* **Basic Tuning:** Slide individual junction nodes along the ring without breaking geometry, scale the diameter (works for both circles and ovals), rotate, or shift the entire roundabout in 8 directions.
+* **Smart Sculpting (Shapes & Virtual Brush):** Apply **Sausage** or **Trapezoid** presets (with manual direction or automatic angle detection), stretch/squash into an oval, or sculpt locally with a **Soft Sculpting Brush** guided by a live target marker on the map.
+* **Real-Time Node & Angle Analysis:** Displays virtual diameter, a blue dashed reference circle, node distances from the center, and color-coded exit angles (**Green** for standard Waze prompt ranges, **Red** for acute or non-standard angles).
+* **Junction Box (JB) Tools:** Shrink-wrap a newly drawn JB around a roundabout with a custom boundary offset (`2.0m`–`10.0m`), and **Copy / Paste** JB properties (name, turn permissions, voice/text guidance, instruction opcodes, restrictions, and lanes) when replacing locked JBs.
+* **Forbidden U-Turn Highlighting:** When a JB containing a roundabout is selected, the script automatically highlights external two-way segments where U-turns are forbidden with a thick red line and a **🚫 No U-Turn** label.
 
 ### How to Install
 
 1. Install a userscript manager extension in your browser:
-
    * **Chrome / Edge / Brave:** [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/)
    * **Firefox:** [Tampermonkey](https://addons.mozilla.org/firefox/addon/tampermonkey/) or [Violentmonkey](https://violentmonkey.github.io/)
-2. Click the button below to open the script page on Greasy Fork and click **Install this script**:
-
-   [!\[Install from Greasy Fork](https://img.shields.io/badge/Install-Greasy%20Fork-670000?style=for-the-badge&logo=greasyfork&logoColor=white)](https://greasyfork.org/en/scripts/609356-wme-simple-junction-angle)
-
-3. Confirm the installation in your extension and open or refresh **Waze Map Editor**.
+2. Install the **WME Perfect Roundabout** script (`.user.js`) and confirm installation in your extension.
+3. Open or refresh **Waze Map Editor**. The **☰ Perfect Roundabout** tab will appear in the left sidebar under **Scripts**.
 
 ### How to Use
 
-1. Open **Waze Map Editor**.
-2. Click on **any single road segment**.
-3. Markers with arrows, angles, and routing instructions will immediately appear at every permitted exit at both ends of the segment (according to allowed driving directions and turn permissions).
-4. Adjust road geometry or turn overrides as needed — the markers will update automatically in real time.
+Open the **☰ Perfect Roundabout** tab in the left sidebar and click on any **segment**, **node**, or **Junction Box** of a roundabout on the map.
 
-\---
+#### 1. Make a Perfect Circle
+* Select any roundabout segment or node and click the blue **Make Perfect Roundabout** button.
+* The script calculates the average radius and rebuilds the roundabout into a smooth circle with 2m node spacing.
 
+#### 2. Basic Tuning (`🛠️ Basic Tuning`)
+* **Move Nodes:** Use **↺** (counter-clockwise) or **↻** (clockwise) next to **Node A** or **Node B** to slide a connection node along the ring.
+* **Scale (Diameter):** Set the step (`0.5m`–`3.0m`) and click **➖ Shrink** or **➕ Expand** (minimum diameter is `10m`).
+* **Rotate Roundabout:** Set the angle (`1°`–`45°`) and click **↺ Left** or **Right ↻**.
+* **Shift Position:** Set the distance (`0.3m`–`3.0m`) and click any arrow in the 8-way grid to nudge the entire roundabout.
+
+#### 3. Sculpting (`🎨 Sculpting (Shapes)`)
+* **Shape Presets:** Click **🌭 Sausage** or **🛸 Trapezoid**. For perfect circles, choose the orientation with the arrow buttons; for elongated shapes, the script detects the angle automatically (**Auto-Angle**).
+* **Proportional Stretch (Oval):** Use **↔️ Wider**, **>< Narrower**, **↕️ Taller**, and **v^ Shorter** to stretch or squash the ring.
+* **Soft Sculpting Brush:** Move the **📍 Brush Target (°)** slider to aim the pink marker on the map, set **Brush Diameter** (`10m`–`50m`) and **Intensity** (`0.5m`–`5.0m`), then click **🔽 Push In** or **🔼 Pull Out**.
+
+#### 4. Node & Angle Analysis
+* **Segment selected:** Numbers all nodes, shows their distance from the center, and checks angles between adjacent exits. **Green (OK)** means standard ranges (`75°–105°`, `165°–195°`, `255°–285°`); **Red (⚠️ / Acute)** warns about non-standard angles.
+* **Node selected:** Compares angles from the selected node to **all other** nodes on the roundabout with color-coded lines.
+
+#### 5. Working with Junction Boxes (JB)
+When you select a JB over a roundabout, the panel automatically switches to JB tools (and highlights any forbidden U-turns in red):
+1. Select the old (locked) JB and click **📋 Copy** to save its name and routing rules.
+2. Delete the old JB from the map.
+3. Draw a new rough JB covering the roundabout.
+4. Select the new JB, adjust **JB Boundary Offset** (`2.0m`–`10.0m`, default `2.5m`), and click **Fit JB to Roundabout**.
+5. Click **💾 Paste** to restore the name, turns, guidance, lanes, and restrictions.
+
+---
+
+<a id="русский"></a>
 ## 🇷🇺 Русский
 
-**WME Simple Junction Angle** — это лёгкий пользовательский скрипт для **Waze Map Editor (WME)**, который показывает углы перекрёстков, стрелки направлений и ожидаемые голосовые подсказки Waze прямо на карте при выборе сегмента дороги.
-
-Скрипт помогает редакторам быстро проверять, как Waze будет озвучивать повороты на обычных перекрёстках и кругах, находить нелогичные подсказки и контролировать вручную заданные инструкции (override).
+**WME Perfect Roundabout** — это пользовательский скрипт для **Waze Map Editor (WME)**, который помогает быстро выравнивать, менять форму, анализировать и настраивать кольца (Roundabouts) и перекрёстки Junction Box (JB). Скрипт автоматически поддерживает ровный шаг точек в **2 метра** и сам переключается на русский или английский язык в зависимости от настроек WME.
 
 ### Основные возможности
 
-* **Без лишних настроек:** работает автоматически сразу после выбора одного сегмента — никаких дополнительных вкладок и сложных меню.
-* **Обычные перекрёстки:** показывает внутренний угол (в градусах), стрелку и ожидаемую подсказку Waze для каждого разрешённого выезда с выбранного сегмента.
-* **Поддержка круговых перекрёстков:** автоматически определяет круги, рисует пунктирные оси через центр, вычисляет углы съездов и показывает, озвучит ли Waze направление (*Right*, *Continue*, *Left*, *U-turn*) или номер съезда (*1st exit*, *2nd exit* и т. д.).
-* **Учёт названия улицы:** применяет стандартный допуск Waze для движения прямо (`45.5°`), если выезд идёт на сегмент с тем же основным названием улицы.
-* **Отображение ручных инструкций (Override):** выделяет повороты, для которых в WME задана принудительная инструкция.
-* **Умное расположение маркеров:** автоматически подстраивает расстояние до подписей под текущий масштаб карты и не даёт маркерам перекрывать друг друга.
-* **Обновление в реальном времени:** углы и подсказки мгновенно пересчитываются при правке геометрии, изменении разрешений поворота, отмене действий (Undo/Redo) и масштабировании карты.
-
-### Расшифровка цветов
-
-Маркеры на карте окрашены по типу поворота, чтобы ситуацию на перекрёстке было видно с первого взгляда:
-
-|Цвет маркера|Значение|
-|-|-|
-|⚪ **Белый** (тёмно-серая рамка)|Обычный поворот на улицу с **другим названием**|
-|🔵 **Голубой** (синяя рамка)|Поворот на сегмент с **тем же основным названием улицы**|
-|🟠 **Оранжевый** (красная рамка)|Поворот с **ручной инструкцией (Instruction Override)**|
-|🟣 **Сиреневый** (фиолетовая рамка + пунктир)|Съезд с **кругового перекрёстка** и его оси|
+* **Идеальный круг в один клик:** мгновенно превращает кривое или неровное кольцо в правильную окружность по среднему радиусу с шагом точек 2 метра.
+* **Базовая настройка:** сдвиг отдельных узлов примыкания вдоль кольца без поломки геометрии, изменение размера (работает и для кругов, и для овалов), вращение и сдвиг всего кольца в 8 направлениях.
+* **Умное формование (Скульптор и Кисть):** готовые формы **Сосиска** и **Трапеция** (с выбором направления или автоопределением угла), растягивание в овал и **Мягкая кисть** с визуальным прицелом на карте.
+* **Анализ узлов и углов в реальном времени:** показывает виртуальный диаметр, синюю пунктирную эталонную окружность, расстояния узлов от центра и цветовые индикаторы углов (**зелёный** — норма, **красный** — острый или нестандартный угол).
+* **Инструменты для Junction Box (JB):** аккуратная подгонка нового JB по контуру кольца с настраиваемым отступом (`2.0`–`10.0 м`), а также **Копирование / Вставка** свойств (название, разрешения поворотов, голосовые/текстовые подсказки, инструкции, ограничения и полосы) при замене старого JB.
+* **Подсветка запрещённых разворотов в JB:** при выборе JB с кольцом скрипт автоматически выделяет внешние двусторонние сегменты с запрещённым разворотом толстой красной линией и подписью **🚫 Разворот запрещён**.
 
 ### Как установить
 
 1. Установите в браузер расширение для запуска пользовательских скриптов:
-
    * **Chrome / Edge / Яндекс.Браузер / Brave:** [Tampermonkey](https://www.tampermonkey.net/) или [Violentmonkey](https://violentmonkey.github.io/)
    * **Firefox:** [Tampermonkey](https://addons.mozilla.org/firefox/addon/tampermonkey/) или [Violentmonkey](https://violentmonkey.github.io/)
-2. Нажмите на кнопку ниже, чтобы перейти на страницу скрипта на Greasy Fork, и нажмите **Установить этот скрипт**:
-
-   [!\[Установить с Greasy Fork](https://img.shields.io/badge/Установить-Greasy%20Fork-670000?style=for-the-badge&logo=greasyfork&logoColor=white)](https://greasyfork.org/ru/scripts/609356-wme-simple-junction-angle)
-
-3. Подтвердите установку в расширении и откройте или обновите **Waze Map Editor**.
+2. Установите файл скрипта **WME Perfect Roundabout** (`.user.js`) и подтвердите установку в расширении.
+3. Откройте или обновите **Waze Map Editor**. В левой панели во вкладке скриптов появится раздел **☰ Perfect Roundabout**.
 
 ### Как пользоваться
 
-1. Откройте **Waze Map Editor**.
-2. Кликните по **любому одному сегменту дороги**.
-3. На карте сразу появятся маркеры со стрелками, углами и подсказками для всех разрешённых поворотов с обоих концов сегмента (с учётом одностороннего движения и запретов поворота).
-4. При изменении геометрии дороги или ручных инструкций маркеры обновляются автоматически.
+Откройте вкладку **☰ Perfect Roundabout** в левой панели и кликните по любому **сегменту**, **узлу** или **Junction Box** кольца на карте.
 
-\---
+#### 1. Сделать идеальный круг
+* Выделите любой сегмент или узел кольца и нажмите большую синюю кнопку **Сделать идеальный круг**.
+* Скрипт рассчитает средний радиус и перестроит кольцо в ровную окружность с шагом узлов 2 метра.
 
-### License / Лицензия
+#### 2. Базовая настройка (`🛠️ Базовая настройка`)
+* **Двигать узлы:** нажимайте **↺** (против часовой) или **↻** (по часовой) рядом с **Узлом A** или **Узлом Б**, чтобы плавно двигать точку примыкания вдоль кольца.
+* **Размер круга:** выберите шаг (`0.5`–`3.0 м`) и нажимайте **➖ Меньше** или **➕ Больше** (минимальный диаметр — `10 м`).
+* **Вращение кольца:** выберите угол (`1°`–`45°`) и нажимайте **↺ Влево** или **Вправо ↻**.
+* **Сдвинуть в сторону:** задайте шаг (`0.3`–`3.0 м`) и нажимайте стрелки направлений, чтобы сдвинуть всё кольцо целиком.
 
-GPL-3.0-or-later © Autotourist
+#### 3. Формование (`🎨 Формование (Скульптор)`)
+* **Пресеты форм:** нажмите **🌭 Сосиска** или **🛸 Трапеция**. Для идеального круга направление задаётся кнопками со стрелками; для вытянутого кольца угол определяется автоматически (**Авто-угол**).
+* **Растягивание (Овал):** используйте кнопки **↔️ Шире**, **>< Уже**, **↕️ Выше**, **v^ Ниже**.
+* **Мягкое формование (Кисть):** ползунком **📍 Точка кисти (°)** наведите розовый маркер на нужное место кольца, выберите **Диаметр кисти** (`10`–`50 м`) и **Силу (шаг)** (`0.5`–`5.0 м`), затем нажмите **🔽 Вдавить** или **🔼 Вытянуть**.
 
+#### 4. Анализ узлов и углов
+* **Выбран сегмент:** нумерует все узлы, показывает их расстояние от центра и проверяет углы между соседними съездами. **Зелёный (OK)** — стандартные диапазоны (`75°–105°`, `165°–195°`, `255°–285°`); **Красный (⚠️ / Острый)** — предупреждение о нестандартном угле.
+* **Выбран узел:** строит цветные линии и показывает углы от выбранного узла до **всех остальных** узлов кольца.
+
+#### 5. Работа с Junction Box (JB)
+При выделении JB с кольцом панель автоматически переключается на инструменты JB (и подсвечивает запрещённые развороты красным):
+1. Выделите старый (заблокированный) JB и нажмите **📋 Копировать**, чтобы сохранить его название и все маршруты.
+2. Удалите старый JB с карты.
+3. Нарисуйте новый черновой JB поверх кольца.
+4. Выделите новый JB, при необходимости настройте **Отступ границы JB** (`2.0`–`10.0 м`, по умолчанию `2.5 м`) и нажмите **JB по форме кольца**.
+5. Нажмите **💾 Вставить**, чтобы перенести название, повороты, подсказки, полосы и ограничения.
+
+---
+
+### Author / Автор
+
+Autotourist
