@@ -4,6 +4,12 @@
 
 [![Install from Greasy Fork](https://img.shields.io/badge/Install-Greasy%20Fork-670000?style=for-the-badge&logo=greasyfork&logoColor=white)](https://greasyfork.org/en/scripts/609372-wme-perfect-roundabout) [![Установить с Greasy Fork](https://img.shields.io/badge/%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D1%8C-Greasy%20Fork-670000?style=for-the-badge&logo=greasyfork&logoColor=white)](https://greasyfork.org/ru/scripts/609372-wme-perfect-roundabout)
 
+| Basic operations | Sculpting |
+| :---: | :---: |
+| <a href="https://raw.githubusercontent.com/Autotourist/WME-Perfect-Roundabout/e348fcfa10cc8688b6f08e8effce653970155877/PRA-basic_tuning.png"><img src="https://raw.githubusercontent.com/Autotourist/WME-Perfect-Roundabout/e348fcfa10cc8688b6f08e8effce653970155877/PRA-basic_tuning.png" width="100%"></a> | <a href="https://raw.githubusercontent.com/Autotourist/WME-Perfect-Roundabout/e348fcfa10cc8688b6f08e8effce653970155877/PRA-sculpting.png"><img src="https://raw.githubusercontent.com/Autotourist/WME-Perfect-Roundabout/e348fcfa10cc8688b6f08e8effce653970155877/PRA-sculpting.png" width="100%"></a> |
+| **Working with JB** | **Example of a shaped roundabout with JB** |
+| <a href="https://raw.githubusercontent.com/Autotourist/WME-Perfect-Roundabout/e348fcfa10cc8688b6f08e8effce653970155877/PRA-JB_works.png"><img src="https://raw.githubusercontent.com/Autotourist/WME-Perfect-Roundabout/e348fcfa10cc8688b6f08e8effce653970155877/PRA-JB_works.png" width="100%"></a> | <a href="https://raw.githubusercontent.com/Autotourist/WME-Perfect-Roundabout/e348fcfa10cc8688b6f08e8effce653970155877/PRA-8.png"><img src="https://raw.githubusercontent.com/Autotourist/WME-Perfect-Roundabout/e348fcfa10cc8688b6f08e8effce653970155877/PRA-8.png" width="100%"></a> |
+
 ## 🇬🇧 English
 
 **WME Perfect Roundabout** is a userscript for **Waze Map Editor (WME)** that helps you easily fix, reshape, analyze, and fine-tune roundabouts and Junction Boxes (JB). It automatically maintains clean **2-meter node spacing** and supports both English and Russian interfaces (detected automatically from your WME language).
