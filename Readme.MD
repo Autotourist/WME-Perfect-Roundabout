@@ -9,6 +9,8 @@
 | <a href="https://raw.githubusercontent.com/Autotourist/WME-Perfect-Roundabout/e348fcfa10cc8688b6f08e8effce653970155877/PRA-basic_tuning.png"><img src="https://raw.githubusercontent.com/Autotourist/WME-Perfect-Roundabout/e348fcfa10cc8688b6f08e8effce653970155877/PRA-basic_tuning.png" width="100%"></a> | <a href="https://raw.githubusercontent.com/Autotourist/WME-Perfect-Roundabout/e348fcfa10cc8688b6f08e8effce653970155877/PRA-sculpting.png"><img src="https://raw.githubusercontent.com/Autotourist/WME-Perfect-Roundabout/e348fcfa10cc8688b6f08e8effce653970155877/PRA-sculpting.png" width="100%"></a> |
 | **Working with JB** | **Example of a shaped roundabout with JB** |
 | <a href="https://raw.githubusercontent.com/Autotourist/WME-Perfect-Roundabout/e348fcfa10cc8688b6f08e8effce653970155877/PRA-JB_works.png"><img src="https://raw.githubusercontent.com/Autotourist/WME-Perfect-Roundabout/e348fcfa10cc8688b6f08e8effce653970155877/PRA-JB_works.png" width="100%"></a> | <a href="https://raw.githubusercontent.com/Autotourist/WME-Perfect-Roundabout/e348fcfa10cc8688b6f08e8effce653970155877/PRA-8.png"><img src="https://raw.githubusercontent.com/Autotourist/WME-Perfect-Roundabout/e348fcfa10cc8688b6f08e8effce653970155877/PRA-8.png" width="100%"></a> |
+| **Angles check** | |
+| <a href="https://raw.githubusercontent.com/Autotourist/WME-Perfect-Roundabout/371e60146fe8816b5e9c6ac2fd7b703732de5783/PRA-angles.png"><img src="https://raw.githubusercontent.com/Autotourist/WME-Perfect-Roundabout/371e60146fe8816b5e9c6ac2fd7b703732de5783/PRA-angles.png" width="100%"></a> | |
 
 ## 🇬🇧 English
 
