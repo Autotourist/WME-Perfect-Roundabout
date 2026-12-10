@@ -2,7 +2,7 @@
 // @name         WME Perfect Roundabout
 // @namespace    https://github.com/Autotourist/WME-Perfect-Roundabout
 // @author       Autotourist
-// @version      2026.10.24.010
+// @version      2026.12.08.1
 // @license      GPL-3.0-or-later
 // @description  Bump, scale, shift, rotate, JB fit, Smart Sculpting (Virtual Brush). ALWAYS 2m Node Spacing. Highlight Forbidden U-Turns in JB.
 // @match               https://www.waze.com/*/editor*
