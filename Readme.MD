@@ -20,7 +20,7 @@
 
 * **One-Click Perfect Circle:** Instantly turns crooked or irregular roundabouts into a clean circle using the average radius and even 2m node spacing.
 * **Basic Tuning:** Slide individual junction nodes along the ring without breaking geometry, scale the diameter (works for both circles and ovals), rotate, or shift the entire roundabout in 8 directions.
-* **Smart Sculpting (Shapes & Virtual Brush):** Apply **Sausage** or **Trapezoid** presets (with manual direction or automatic angle detection), stretch/squash into an oval, or sculpt locally with a **Soft Sculpting Brush** guided by a live target marker on the map.
+* **Smart Sculpting (Shapes, Fit to Nodes & Virtual Brush):** Smoothly fit the roundabout curve through all existing junction nodes without moving them (**Fit to Nodes**), apply **Sausage** or **Trapezoid** presets (with manual direction or automatic angle detection), stretch/squash into an oval, or sculpt locally with a **Soft Sculpting Brush** guided by a live target marker on the map.
 * **Real-Time Node & Angle Analysis:** Displays virtual diameter, a blue dashed reference circle, node distances from the center, and color-coded exit angles (**Green** for standard Waze prompt ranges, **Red** for acute or non-standard angles).
 * **Junction Box (JB) Tools:** Shrink-wrap a newly drawn JB around a roundabout with a custom boundary offset (`2.0m`–`10.0m`), and **Copy / Paste** JB properties (name, turn permissions, voice/text guidance, instruction opcodes, restrictions, and lanes) when replacing locked JBs.
 * **Forbidden U-Turn Highlighting:** When a JB containing a roundabout is selected, the script automatically highlights external two-way segments where U-turns are forbidden with a thick red line and a **🚫 No U-Turn** label.
@@ -56,6 +56,7 @@ Open the **☰ Perfect Roundabout** tab in the left sidebar and click on any **s
 
 #### 3. Sculpting (`🎨 Sculpting (Shapes)`)
 
+* **🔗 Fit to Nodes:** Automatically builds a smooth, kink-free closed curve (Centripetal Catmull-Rom spline) passing through all existing junction nodes of the roundabout **without changing their positions**, keeping clean 2m node spacing. Ideal for irregular roundabouts where exits are already placed accurately.
 * **Shape Presets:** Click **🌭 Sausage** or **🛸 Trapezoid**. For perfect circles, choose the orientation with the arrow buttons; for elongated shapes, the script detects the angle automatically (**Auto-Angle**).
 * **Proportional Stretch (Oval):** Use **↔️ Wider**, **>< Narrower**, **↕️ Taller**, and **v^ Shorter** to stretch or squash the ring.
 * **Soft Sculpting Brush:** Move the **📍 Brush Target (°)** slider to aim the pink marker on the map, set **Brush Diameter** (`10m`–`50m`) and **Intensity** (`0.5m`–`5.0m`), then click **🔽 Push In** or **🔼 Pull Out**.
@@ -83,7 +84,7 @@ When you select a JB over a roundabout, the panel automatically switches to JB t
 
 * **Идеальный круг в один клик:** мгновенно превращает кривое или неровное кольцо в правильную окружность по среднему радиусу с шагом точек 2 метра.
 * **Базовая настройка:** сдвиг отдельных узлов примыкания вдоль кольца без поломки геометрии, изменение размера (работает и для кругов, и для овалов), вращение и сдвиг всего кольца в 8 направлениях.
-* **Умное формование (Скульптор и Кисть):** готовые формы **Сосиска** и **Трапеция** (с выбором направления или автоопределением угла), растягивание в овал и **Мягкая кисть** с визуальным прицелом на карте.
+* **Умное формование (Скульптор, По перекрёсткам и Кисть):** построение гладкой фигуры строго через все имеющиеся перекрёстки без их смещения (**Построить по перекрёсткам**), готовые формы **Сосиска** и **Трапеция** (с выбором направления или автоопределением угла), растягивание в овал и **Мягкая кисть** с визуальным прицелом на карте.
 * **Анализ узлов и углов в реальном времени:** показывает виртуальный диаметр, синюю пунктирную эталонную окружность, расстояния узлов от центра и цветовые индикаторы углов (**зелёный** — норма, **красный** — острый или нестандартный угол).
 * **Инструменты для Junction Box (JB):** аккуратная подгонка нового JB по контуру кольца с настраиваемым отступом (`2.0`–`10.0 м`), а также **Копирование / Вставка** свойств (название, разрешения поворотов, голосовые/текстовые подсказки, инструкции, ограничения и полосы) при замене старого JB.
 * **Подсветка запрещённых разворотов в JB:** при выборе JB с кольцом скрипт автоматически выделяет внешние двусторонние сегменты с запрещённым разворотом толстой красной линией и подписью **🚫 Разворот запрещён**.
@@ -119,6 +120,7 @@ When you select a JB over a roundabout, the panel automatically switches to JB t
 
 #### 3. Формование (`🎨 Формование (Скульптор)`)
 
+* **🔗 Построить по перекрёсткам:** автоматически строит гладкий замкнутый контур без изломов (центристремительный сплайн Катмулла — Рома) через все имеющиеся перекрёстки кольца, **не изменяя их местоположения**, с ровным шагом точек 2 метра. Удобно для колец нестандартной формы, где съезды уже выставлены точно.
 * **Пресеты форм:** нажмите **🌭 Сосиска** или **🛸 Трапеция**. Для идеального круга направление задаётся кнопками со стрелками; для вытянутого кольца угол определяется автоматически (**Авто-угол**).
 * **Растягивание (Овал):** используйте кнопки **↔️ Шире**, **>< Уже**, **↕️ Выше**, **v^ Ниже**.
 * **Мягкое формование (Кисть):** ползунком **📍 Точка кисти (°)** наведите розовый маркер на нужное место кольца, выберите **Диаметр кисти** (`10`–`50 м`) и **Силу (шаг)** (`0.5`–`5.0 м`), затем нажмите **🔽 Вдавить** или **🔼 Вытянуть**.
