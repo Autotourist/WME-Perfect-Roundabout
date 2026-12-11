@@ -2,9 +2,9 @@
 // @name         WME Perfect Roundabout
 // @namespace    https://github.com/Autotourist/WME-Perfect-Roundabout
 // @author       Autotourist
-// @version      2026.12.08.1
+// @version      2026.12.11.1
 // @license      GPL-3.0-or-later
-// @description  Bump, scale, shift, rotate, JB fit, Smart Sculpting (Virtual Brush). ALWAYS 2m Node Spacing. Highlight Forbidden U-Turns in JB.
+// @description  Bump, scale, shift, rotate, JB fit, Smart Sculpting (Virtual Brush & Fit to Nodes). ALWAYS 2m Node Spacing. Highlight Forbidden U-Turns in JB.
 // @match               https://www.waze.com/*/editor*
 // @match               https://www.waze.com/editor*
 // @match               https://beta.waze.com/*/editor*
@@ -54,6 +54,9 @@
         en: {
             title: '☰ Perfect Roundabout',
             makePerfect: 'Make Perfect Roundabout',
+            fitToNodes: '🔗 Fit to Nodes',
+            fitToNodesDone: '<b style="color:#2ca02c">✅ Smooth shape fitted to {0} nodes!</b>',
+            fitToNodesErr: '<b style="color:#d62728">⚠️ Need at least 2 junction nodes.</b>',
             jbFit: 'Fit JB to Roundabout',
             jbOffset: 'JB Boundary Offset',
             copy: '📋 Copy',
@@ -108,6 +111,9 @@
         ru: {
             title: '☰ Perfect Roundabout',
             makePerfect: 'Сделать идеальный круг',
+            fitToNodes: '🔗 Построить по перекрёсткам',
+            fitToNodesDone: '<b style="color:#2ca02c">✅ Гладкая фигура построена по {0} перекрёсткам!</b>',
+            fitToNodesErr: '<b style="color:#d62728">⚠️ Нужно минимум 2 перекрёстка на кольце.</b>',
             jbFit: 'JB по форме кольца',
             jbOffset: 'Отступ границы JB',
             copy: '📋 Копировать',
@@ -455,6 +461,19 @@
         sculptDiv.innerHTML = `<summary>${t('sculpting')}</summary>`;
         const scContent = document.createElement('div');
         scContent.className = 'pr-accordion-content';
+
+        // 2.0 FIT TO NODES (Гладкая фигура по перекрёсткам без их сдвига)
+        const fitNodesBtn = document.createElement('button');
+        fitNodesBtn.className = 'pr-btn';
+        fitNodesBtn.style.background = '#6c5ce7';
+        fitNodesBtn.style.boxShadow = '0 2px 4px rgba(108, 92, 231, 0.25)';
+        fitNodesBtn.innerText = t('fitToNodes');
+        fitNodesBtn.onclick = fitShapeToNodes;
+        scContent.appendChild(fitNodesBtn);
+
+        const divdrFit = document.createElement('div');
+        divdrFit.className = 'pr-divider';
+        scContent.appendChild(divdrFit);
 
         // 2.1 SHAPE PRESETS (Smart Orientation)
         const presetsWrap = document.createElement('div'); presetsWrap.className = 'pr-group';
@@ -2146,7 +2165,7 @@
         }
     }
 
-    // --- ROUNDABOUT MANIPULATIONS (MATH ENGINE 8.4 + BRUSH TARGET) ---
+    // --- ROUNDABOUT MANIPULATIONS (MATH ENGINE 8.4 + BRUSH TARGET + FIT TO NODES) ---
 
     function getEpicenterAtAngle(centerCoords, angle, junction) {
         let farPt = turf.destination(centerCoords, 1000, angle, {units: 'meters'});
@@ -2298,6 +2317,159 @@
         }
         finalCoords.push(endPt);
         return finalCoords;
+    }
+
+    function fitShapeToNodes() {
+        const ra = getActiveRoundabout();
+        if (!ra) return;
+
+        const junction = sdk.DataModel.Junctions.getById({ junctionId: ra.junctionId });
+        const segmentIds = junction.segmentIds;
+        if (!segmentIds || segmentIds.length < 2) {
+            setStatus(t('fitToNodesErr'));
+            return;
+        }
+
+        // 1. Собираем граф кольца и обходим узлы строго по порядку контура
+        const adj = new Map();
+        const segById = new Map();
+        segmentIds.forEach(id => {
+            const seg = sdk.DataModel.Segments.getById({ segmentId: id });
+            if (!seg) return;
+            segById.set(id, seg);
+            if (!adj.has(seg.fromNodeId)) adj.set(seg.fromNodeId, []);
+            if (!adj.has(seg.toNodeId)) adj.set(seg.toNodeId, []);
+            adj.get(seg.fromNodeId).push({ nextNode: seg.toNodeId, segId: id });
+            adj.get(seg.toNodeId).push({ nextNode: seg.fromNodeId, segId: id });
+        });
+
+        const firstSeg = segById.get(segmentIds[0]);
+        const orderedNodes = [firstSeg.fromNodeId];
+        const orderedEdges = []; // { fromNode, toNode, segId }
+        const usedSegs = new Set();
+
+        let currNode = firstSeg.fromNodeId;
+        while (orderedEdges.length < segmentIds.length) {
+            const neighbors = adj.get(currNode) || [];
+            const edge = neighbors.find(e => !usedSegs.has(e.segId));
+            if (!edge) break;
+            usedSegs.add(edge.segId);
+            orderedEdges.push({ fromNode: currNode, toNode: edge.nextNode, segId: edge.segId });
+            currNode = edge.nextNode;
+            if (currNode !== orderedNodes[0]) {
+                orderedNodes.push(currNode);
+            }
+        }
+
+        const N = orderedNodes.length;
+        if (N < 2 || orderedEdges.length !== segmentIds.length) {
+            setStatus(t('fitToNodesErr'));
+            return;
+        }
+
+        const nodeCoords = orderedNodes.map(nid => sdk.DataModel.Nodes.getById({ nodeId: nid }).geometry.coordinates);
+
+        // Локальная метрическая проекция (чтобы не было искажений из-за широты)
+        let lat0 = 0, lon0 = 0;
+        nodeCoords.forEach(c => { lon0 += c[0]; lat0 += c[1]; });
+        lon0 /= N;
+        lat0 /= N;
+        const cosLat = Math.cos((lat0 * Math.PI) / 180);
+        const M_PER_DEG = 111320.0;
+
+        const toXY = (c) => ({ x: (c[0] - lon0) * M_PER_DEG * cosLat, y: (c[1] - lat0) * M_PER_DEG });
+        const toLonLat = (p) => [lon0 + p.x / (M_PER_DEG * cosLat), lat0 + p.y / M_PER_DEG];
+        const distXY = (a, b) => Math.hypot(b.x - a.x, b.y - a.y);
+        const lerpXY = (a, b, u) => ({ x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u });
+
+        const ptsXY = nodeCoords.map(toXY);
+
+        const resampleArc = (denseLonLat, startLonLat, endLonLat) => {
+            const line = turf.lineString(denseLonLat);
+            const len = turf.length(line, { units: 'meters' });
+            let stepsCount = Math.round(len / 2.0);
+            if (stepsCount < 2) stepsCount = 2;
+            if (stepsCount > 60) stepsCount = 60;
+
+            const step = len / stepsCount;
+            const res = [startLonLat];
+            for (let k = 1; k < stepsCount; k++) {
+                res.push(turf.along(line, k * step, { units: 'meters' }).geometry.coordinates);
+            }
+            res.push(endLonLat);
+            return res;
+        };
+
+        // 2. Строим гладкую дугу для каждого сегмента
+        if (N === 2) {
+            // Особый случай: 2 перекрёстка -> окружность через оба узла как через диаметр
+            const cx = (ptsXY[0].x + ptsXY[1].x) / 2;
+            const cy = (ptsXY[0].y + ptsXY[1].y) / 2;
+            const r = distXY({ x: cx, y: cy }, ptsXY[0]);
+            const ang0 = Math.atan2(ptsXY[0].y - cy, ptsXY[0].x - cx);
+
+            orderedEdges.forEach((edge, idx) => {
+                const seg = segById.get(edge.segId);
+                const startAngle = idx === 0 ? ang0 : ang0 + Math.PI;
+                const dense = [];
+                const samples = 48;
+                for (let s = 0; s <= samples; s++) {
+                    const a = startAngle + (Math.PI * s) / samples;
+                    dense.push(toLonLat({ x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) }));
+                }
+                const fromCoord = sdk.DataModel.Nodes.getById({ nodeId: seg.fromNodeId }).geometry.coordinates;
+                const toCoord = sdk.DataModel.Nodes.getById({ nodeId: seg.toNodeId }).geometry.coordinates;
+                if (seg.fromNodeId !== edge.fromNode) dense.reverse();
+
+                const finalCoords = resampleArc(dense, fromCoord, toCoord);
+                sdk.DataModel.Segments.updateSegment({
+                    segmentId: seg.id,
+                    geometry: { type: 'LineString', coordinates: finalCoords }
+                });
+            });
+        } else {
+            // Замкнутый центристремительный сплайн Катмулла — Рома (alpha = 0.5)
+            const samplesPerArc = 40;
+            orderedEdges.forEach((edge, i) => {
+                const P0 = ptsXY[(i - 1 + N) % N];
+                const P1 = ptsXY[i];
+                const P2 = ptsXY[(i + 1) % N];
+                const P3 = ptsXY[(i + 2) % N];
+
+                const t0 = 0;
+                const t1 = t0 + Math.sqrt(Math.max(1e-4, distXY(P0, P1)));
+                const t2 = t1 + Math.sqrt(Math.max(1e-4, distXY(P1, P2)));
+                const t3 = t2 + Math.sqrt(Math.max(1e-4, distXY(P2, P3)));
+
+                const dense = [];
+                for (let s = 0; s <= samplesPerArc; s++) {
+                    const t = t1 + ((t2 - t1) * s) / samplesPerArc;
+                    const A1 = lerpXY(P0, P1, (t - t0) / (t1 - t0));
+                    const A2 = lerpXY(P1, P2, (t - t1) / (t2 - t1));
+                    const A3 = lerpXY(P2, P3, (t - t2) / (t3 - t2));
+                    const B1 = lerpXY(A1, A2, (t - t0) / (t2 - t0));
+                    const B2 = lerpXY(A2, A3, (t - t1) / (t3 - t1));
+                    const C  = lerpXY(B1, B2, (t - t1) / (t2 - t1));
+                    dense.push(toLonLat(C));
+                }
+
+                const seg = segById.get(edge.segId);
+                const fromCoord = sdk.DataModel.Nodes.getById({ nodeId: seg.fromNodeId }).geometry.coordinates;
+                const toCoord = sdk.DataModel.Nodes.getById({ nodeId: seg.toNodeId }).geometry.coordinates;
+                if (seg.fromNodeId !== edge.fromNode) dense.reverse();
+
+                const finalCoords = resampleArc(dense, fromCoord, toCoord);
+                sdk.DataModel.Segments.updateSegment({
+                    segmentId: seg.id,
+                    geometry: { type: 'LineString', coordinates: finalCoords }
+                });
+            });
+        }
+
+        setTimeout(() => {
+            checkAnglesAndDraw();
+            setStatus(t('fitToNodesDone', N) + '<br/>' + statusMessage.innerHTML);
+        }, 150);
     }
 
     function applyShape(type) {
