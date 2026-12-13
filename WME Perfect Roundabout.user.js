@@ -2,7 +2,7 @@
 // @name         WME Perfect Roundabout
 // @namespace    https://github.com/Autotourist/WME-Perfect-Roundabout
 // @author       Autotourist
-// @version      2026.12.11.1
+// @version      2026.12.13.1
 // @license      GPL-3.0-or-later
 // @description  Bump, scale, shift, rotate, JB fit, Smart Sculpting (Virtual Brush & Fit to Nodes). ALWAYS 2m Node Spacing. Highlight Forbidden U-Turns in JB.
 // @match               https://www.waze.com/*/editor*
@@ -106,7 +106,8 @@
             errCopy: '<b style="color:#d62728">⚠️ Copy Error</b>',
             errPaste: '<b style="color:#d62728">⚠️ Paste Error</b>',
             errFit: '<b style="color:#d62728">⚠️ Fit Error</b>',
-            uturnForbidden: '🚫 No U-Turn'
+            uturnForbidden: '🚫 No U-Turn',
+            moreScripts: 'More scripts by Autotourist ↗'
         },
         ru: {
             title: '☰ Perfect Roundabout',
@@ -163,7 +164,8 @@
             errCopy: '<b style="color:#d62728">⚠️ Ошибка копирования</b>',
             errPaste: '<b style="color:#d62728">⚠️ Ошибка вставки</b>',
             errFit: '<b style="color:#d62728">⚠️ Ошибка подгонки JB</b>',
-            uturnForbidden: '🚫 Разворот запрещён'
+            uturnForbidden: '🚫 Разворот запрещён',
+            moreScripts: 'Другие скрипты от Autotourist ↗'
         }
     };
 
@@ -592,6 +594,32 @@
         statusMessage = document.createElement('div');
         statusMessage.id = 'wme-pr-status';
         panelBody.appendChild(statusMessage);
+
+        // Author profile footer link
+        const authorFooter = document.createElement('div');
+        Object.assign(authorFooter.style, {
+            marginTop: '4px',
+            paddingTop: '10px',
+            borderTop: '1px solid #e0e0e0',
+            textAlign: 'center',
+            fontSize: '11.5px'
+        });
+        const authorLink = document.createElement('a');
+        authorLink.href = lang === 'ru'
+            ? 'https://greasyfork.org/ru/users/1670546-autotourist'
+            : 'https://greasyfork.org/en/users/1670546-autotourist';
+        authorLink.target = '_blank';
+        authorLink.rel = 'noopener noreferrer';
+        authorLink.textContent = t('moreScripts');
+        Object.assign(authorLink.style, {
+            color: '#1e88e5',
+            textDecoration: 'none',
+            fontWeight: '500'
+        });
+        authorLink.addEventListener('mouseenter', () => { authorLink.style.textDecoration = 'underline'; });
+        authorLink.addEventListener('mouseleave', () => { authorLink.style.textDecoration = 'none'; });
+        authorFooter.appendChild(authorLink);
+        panelBody.appendChild(authorFooter);
 
         uiPanel.appendChild(panelBody);
         tabPane.appendChild(uiPanel);
