@@ -16,6 +16,8 @@
 
 **WME Perfect Roundabout** is a userscript for **Waze Map Editor (WME)** that helps you easily fix, reshape, analyze, and fine-tune roundabouts and Junction Boxes (JB). It automatically maintains clean **2-meter node spacing** and supports both English and Russian interfaces (detected automatically from your WME language).
 
+> ℹ️ **Note:** When reshaping a roundabout, the script uses and preserves existing segments — no new segments are created.
+
 ### Key Features
 
 * **One-Click Perfect Circle:** Instantly turns crooked or irregular roundabouts into a clean circle using the average radius and even 2m node spacing.
@@ -76,9 +78,13 @@ When you select a JB over a roundabout, the panel automatically switches to JB t
 4. Select the new JB, adjust **JB Boundary Offset** (`2.0m`–`10.0m`, default `2.5m`), and click **Fit JB to Roundabout**.
 5. Click **💾 Paste** to restore the name, turns, guidance, lanes, and restrictions.
 
+> ⚠️ **Important:** Be sure to check all routes and instructions after pasting copied routes and instructions.
+
 ## 🇷🇺 Русский
 
 **WME Perfect Roundabout** — это пользовательский скрипт для **Waze Map Editor (WME)**, который помогает быстро выравнивать, менять форму, анализировать и настраивать кольца (Roundabouts) и перекрёстки Junction Box (JB). Скрипт автоматически поддерживает ровный шаг точек в **2 метра** и сам переключается на русский или английский язык в зависимости от настроек WME.
+
+> ℹ️ **Примечание:** При работе с формой кругового движения используются и сохраняются имеющиеся сегменты, новые не создаются.
 
 ### Основные возможности
 
@@ -139,6 +145,8 @@ When you select a JB over a roundabout, the panel automatically switches to JB t
 3. Нарисуйте новый черновой JB поверх кольца.
 4. Выделите новый JB, при необходимости настройте **Отступ границы JB** (`2.0`–`10.0 м`, по умолчанию `2.5 м`) и нажмите **JB по форме кольца**.
 5. Нажмите **💾 Вставить**, чтобы перенести название, повороты, подсказки, полосы и ограничения.
+
+> ⚠️ **Важно:** Обязательно проверьте маршруты и указания после вставки скопированных маршрутов и указаний.
 
 ### Author / Автор
 

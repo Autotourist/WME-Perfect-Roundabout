@@ -2,7 +2,7 @@
 // @name         WME Perfect Roundabout
 // @namespace    https://github.com/Autotourist/WME-Perfect-Roundabout
 // @author       Autotourist
-// @version      2026.12.13.1
+// @version      2026.12.18.1
 // @license      GPL-3.0-or-later
 // @description  Bump, scale, shift, rotate, JB fit, Smart Sculpting (Virtual Brush & Fit to Nodes). ALWAYS 2m Node Spacing. Highlight Forbidden U-Turns in JB.
 // @match               https://www.waze.com/*/editor*
@@ -96,6 +96,8 @@
             copied: '<b style="color:#2ca02c">✅ Copied: {0} routes.</b>',
             jbNoRoutes: '<b style="color:#d62728">⚠️ No routes found!</b><br><span style="font-size:10px; color:#777;">(Omni-scan found {1} raw turns, 0 matched JB)</span>',
             pasted: '<b style="color:#2ca02c">✅ Pasted: Name and {0}/{1} routes.</b>',
+            jbPasteWarning: 'Be sure to check all routes and instructions after pasting copied routes and instructions.',
+            preserveSegmentsNote: 'ℹ️ When reshaping a roundabout, existing segments are used and preserved — no new segments are created.',
             jbFitted: '<b style="color:#2ca02c">✅ Smooth JB ({0}m) fitted!</b>',
             jbFitErr: '<b style="color:#d62728">⚠️ JB creation action not found.</b>',
             geometryErr: '<b style="color:#d62728">⚠️ Out of geometry points!</b>',
@@ -154,6 +156,8 @@
             copied: '<b style="color:#2ca02c">✅ Скопировано: {0} маршрутов.</b>',
             jbNoRoutes: '<b style="color:#d62728">⚠️ Маршруты не найдены!</b><br><span style="font-size:10px; color:#777;">(Omni-scan нашел {1} маневров, но ни один не подошел к JB)</span>',
             pasted: '<b style="color:#2ca02c">✅ Вставлено: Имя и {0}/{1} маршрутов.</b>',
+            jbPasteWarning: 'Обязательно проверьте маршруты и указания после вставки скопированных маршрутов и указаний.',
+            preserveSegmentsNote: 'ℹ️ При работе с формой кругового движения используются и сохраняются имеющиеся сегменты, новые не создаются.',
             jbFitted: '<b style="color:#2ca02c">✅ Гладкий JB ({0}м) подогнан!</b>',
             jbFitErr: '<b style="color:#d62728">⚠️ Действие создания JB не найдено.</b>',
             geometryErr: '<b style="color:#d62728">⚠️ На сегменте кончились точки!</b>',
@@ -594,6 +598,21 @@
         statusMessage = document.createElement('div');
         statusMessage.id = 'wme-pr-status';
         panelBody.appendChild(statusMessage);
+
+        // Note: existing segments are preserved
+        const preserveNote = document.createElement('div');
+        Object.assign(preserveNote.style, {
+            marginTop: '4px',
+            padding: '7px 9px',
+            background: '#f4f8fa',
+            border: '1px solid #d5e5eb',
+            borderRadius: '6px',
+            fontSize: '11px',
+            color: '#555',
+            lineHeight: '1.35'
+        });
+        preserveNote.textContent = t('preserveSegmentsNote');
+        panelBody.appendChild(preserveNote);
 
         // Author profile footer link
         const authorFooter = document.createElement('div');
@@ -2090,7 +2109,8 @@
             sdk.Map.removeAllFeaturesFromLayer({ layerName: LAYER_NAME });
             highlightForbiddenJBUTurns(nativeJB);
 
-            setStatus(t('pasted', restoredCount, jbBackup.turns.length));
+            setStatus(t('pasted', restoredCount, jbBackup.turns.length) + `<div style="margin-top:6px; color:#b06000; font-weight:600;">⚠️ ${t('jbPasteWarning')}</div>`);
+            alert(t('jbPasteWarning'));
         } catch (e) {
             console.error("WME Perfect Roundabout pasteJBProps Error:", e);
             setStatus(t('errPaste') + '<br><span style="font-size:10px; color:#777;">' + e.message + '</span>');
